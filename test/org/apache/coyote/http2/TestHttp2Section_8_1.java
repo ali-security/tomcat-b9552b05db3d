@@ -558,4 +558,21 @@ public class TestHttp2Section_8_1 extends Http2TestBase {
 
         doInvalidPseudoHeaderTest(headers, "0-Goaway-[3]-[1]-");
     }
+
+
+    /*
+     * Every request must provide an authority, either via the :authority pseudo header or the host header. Without one
+     * the request would be mapped without the host name ever being compared with the TLS SNI host name.
+     */
+    @Test
+    public void testAuthorityHeaderMissing() throws Exception {
+        http2Connect();
+
+        List<Header> headers = new ArrayList<>(3);
+        headers.add(new Header(":method", "GET"));
+        headers.add(new Header(":scheme", "http"));
+        headers.add(new Header(":path", "/simple"));
+
+        doInvalidPseudoHeaderTest(headers, "0-Goaway-[3]-[1]-");
+    }
 }
